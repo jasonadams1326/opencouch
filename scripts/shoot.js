@@ -5,6 +5,11 @@ const R = require("path").resolve(__dirname, ".."), T = R + "/.build/shoot/", U 
   const b = await chromium.launch(); fs.rmSync(T + "frames", { recursive: true, force: true }); fs.mkdirSync(T + "frames", { recursive: true })
   const still = async (name, f) => { const p = await b.newPage({ viewport: { width: 1280, height: 960 } }); await p.goto(U + "?shoot=still"); await p.evaluate(() => document.fonts.ready); await p.evaluate(f); await p.screenshot({ path: `${R}/docs/images/${name}.png` }); await p.close() }
   await Promise.all([still("voice", () => { press("r2"); say("Hold R2 and talk") }), still("agent", () => { press("l2"); wheel.aim = "left"; say("Aim a stick, let go"); draw() })])
+  // The button map in the README, from the page as visitors see it.
+  const map = await b.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 })
+  await map.goto(U); await map.evaluate(() => document.fonts.ready)
+  await map.addStyleTag({ content: ".play h2, .caption { display: none } main > .play { padding: 28px 28px 34px !important }" })
+  await map.locator(".play").screenshot({ path: `${R}/docs/images/buttons.png` }); await map.close()
   const part = async k => {
     const p = await b.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5 })
     await p.clock.install({ time: 0 }); await p.goto(U + "?shoot=film"); await p.evaluate(() => document.fonts.ready); await p.clock.pauseAt(1000)

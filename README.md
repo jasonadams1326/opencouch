@@ -75,25 +75,7 @@ terminal_title = ["spinner", "thread-title"]
 
 Options opens the main menu, which has this map too.
 
-| Button | Action |
-|---|---|
-| R2 (hold) | Talk |
-| Create | Start talking, press again to stop |
-| ✕ / ○ | Send, yes / stop, no |
-| □ | Clear the prompt |
-| △ | New agent in any repo, in a new tab. □ switches Claude / Codex |
-| L2 (hold) | New agent in this folder. Aim a stick and let go, or press ✕ Claude pane, △ Claude tab, □ Codex pane, ○ Codex tab |
-| Left stick left/right | Next pane, tab or window, as one row |
-| Left stick up/down, D-pad | Arrow keys |
-| Left stick (press) | `/resume` an old conversation. Clears a half-written prompt |
-| Right stick | Scroll |
-| Right stick (press) | Close this pane or tab, after a yes / no |
-| L1 | Zoom the pane |
-| L1 (hold) + D-pad up/down | Larger / smaller text. In tmux, for the whole tab |
-| R1 | Auto-send on or off |
-| Touchpad | Agent mode (Shift+Tab) |
-| PS | Go to another app's window; from there, back to Ghostty |
-| Options | Main menu |
+<img src="docs/images/buttons.png" alt="Button map. R2: hold to talk. Create: start talking, press again to stop. Cross: send, yes. Circle: stop, no. Square: clear the prompt. Triangle: new agent in any repo. L2: hold for a new agent in this folder. L1: focus one pane, or hold with the D-pad for text size. R1: auto-send on or off. D-pad: arrow keys. Left stick: next pane, tab or window, press to resume a conversation. Right stick: scroll, press to close a pane or tab. Touchpad: agent mode. PS: go to another app, and back. Options: main menu.">
 
 The light bar is red while it listens, green when auto-send is on and blue when it's off.
 
