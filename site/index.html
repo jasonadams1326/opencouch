@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Couch: code with a PS5 controller</title>
-<meta name="description" content="Drive Claude Code and Codex from the couch with a PS5 controller. Hold R2, talk, let go.">
+<meta name="description" content="Drive Claude Code and Codex from the couch with a PS5 controller. Hold R2, talk, let go. Free and open source.">
 <meta property="og:title" content="Open Couch">
 <meta property="og:description" content="Drive Claude Code and Codex from the couch with a PS5 controller.">
 <meta property="og:image" content="media/logo.png">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;800&family=Martian+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header class="hero">
@@ -21,7 +21,8 @@
     <img src="media/logo.png" alt="Open Couch" width="1400" height="467">
     <h1>Code from the couch.</h1>
     <p>A Mac app for driving Claude Code and Codex with a PS5 controller. Hold R2, talk, let go. Couch optional.</p>
-    <a class="cta" href="#install">Install</a>
+    <button class="cta" data-copy>Copy install prompt</button>
+    <p class="note">Paste it into Claude Code or Codex. <a href="#install">See the prompt</a><br><b>Free and open source. Runs locally. No&nbsp;telemetry.</b></p>
   </div>
   <video id="film" src="media/demo.mp4" poster="media/poster.png" width="1920" height="1080" controls autoplay muted loop playsinline aria-label="Open Couch demo: talking to an agent and starting a new one with the controller"></video>
 </header>
@@ -73,13 +74,13 @@
     <div class="code"><pre id="cmd">Install Open Couch on this Mac: https://github.com/jasonadams1326/opencouch
 Clone it and follow the Install section of the README. Skip anything I already have.
 Ask if I want voice before installing Wispr Flow and BlackHole.
-Then walk me through the permissions and settings I have to click myself.</pre><button id="copy">Copy</button></div>
+Then walk me through the permissions and settings I have to click myself.</pre><button data-copy>Copy</button></div>
     <p>You need macOS 14 or later, a PS5 controller, <a href="https://ghostty.org">Ghostty</a>, and Claude Code or Codex. Voice also needs <a href="https://wisprflow.ai">Wispr Flow</a>, plus <a href="https://existential.audio/blackhole/">BlackHole</a> to use the controller's microphone.</p>
-    <p>No telemetry. No log files. Open Couch runs on your Mac and makes no network requests. Your voice goes to Wispr Flow.</p>
+    <p>Free and open source, under the MIT license. No telemetry. No log files. Open Couch runs on your Mac and makes no network requests. Your voice goes to Wispr Flow.</p>
     <p>The <a href="https://github.com/jasonadams1326/opencouch#install">README</a> has the steps if you'd rather do it by hand.</p>
   </section>
 </main>
 <footer>Made by <a href="https://github.com/jasonadams1326">Jason</a>. Not affiliated with Sony, Anthropic or OpenAI.</footer>
-<script src="demo.js"></script>
+<script src="demo.js?v=2"></script>
 </body>
 </html>

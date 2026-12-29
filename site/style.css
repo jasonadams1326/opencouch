@@ -26,7 +26,8 @@ nav .name { font: 400 1.5rem/1 var(--display); text-decoration: none; margin-rig
 .pitch img { width: min(100%, 520px); height: auto; display: block; margin: 0 auto 26px; }
 .pitch p { font-size: 1.28rem; font-weight: 600; max-width: 29em; margin: 20px auto 26px; text-wrap: balance; line-height: 1.42; }
 button, .cta { font: 800 1rem Figtree, sans-serif; cursor: pointer; border: 0; border-radius: 99px; padding: 15px 24px; background: var(--blue); color: #fff; }
-.cta { display: inline-block; text-decoration: none; font-size: 1.15rem; padding: 17px 38px; }
+.cta { display: inline-block; text-decoration: none; font-size: 1.15rem; padding: 17px 38px; min-width: 268px; text-align: center; }
+.pitch .note { font-size: 1rem; font-weight: 400; margin: 18px auto 0; line-height: 1.6; }
 button:active, .cta:active { transform: translateY(2px); }
 
 .stage { position: relative; display: grid; justify-items: center; }

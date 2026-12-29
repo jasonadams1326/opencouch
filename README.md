@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/images/logo.png" alt="Open Couch" width="760"></p>
 
-<p align="center"><b>Run your coding agents from a PS5 controller. Couch optional.</b><br>Hold R2, talk, let go.</p>
+<p align="center"><b>Run your coding agents from a PS5 controller. Couch optional.</b><br>Hold R2, talk, let go. Free and open source. Runs locally, no telemetry.</p>
 
 <p align="center"><a href="https://jasonadams1326.github.io/opencouch/"><img src="docs/images/demo.gif" alt="Demo: talking to an agent, then starting a new one with the controller" width="720"></a></p>
 

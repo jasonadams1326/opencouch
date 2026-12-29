@@ -176,7 +176,10 @@ const scenes = {
   agent: [[500, P("l2"), "Hold L2 for a new agent"], [900, aim("down"), "Aim a stick"], [700, aim("left")], [1000, R("l2"), "Let go: Codex, in the same folder"], [1700, () => {}]],
 }
 scenes.film = [...scenes.talk, [1300, () => {}], ...scenes.agent, [300, P("r1"), "R1 turns on auto-send"], [200, R("r1")], [1500, P("r2"), "Hold R2 and talk"], [2000, R("r2"), "Let go. That's it"], [3900, P("lstick"), "Left stick moves between agents"], [250, R("lstick")], [1500, P("triangle"), "△ starts one in any repo"], [200, R("triangle")], [700, P("ddown")], [200, R("ddown")], [700, P("cross")], [200, R("cross")], [2200, () => {}, "Code from the couch"], [1200, () => {}]]
-$("#copy").onclick = async () => { await navigator.clipboard.writeText($("#cmd").textContent); $("#copy").textContent = "Copied"; later(() => $("#copy").textContent = "Copy", 1500) }
+for (const b of document.querySelectorAll("[data-copy]")) {
+  const label = b.textContent
+  b.onclick = async () => { await navigator.clipboard.writeText($("#cmd").textContent); b.textContent = "Copied"; setTimeout(() => b.textContent = label, 1500) }
+}
 
 say("Press the buttons, or connect a controller"); draw()
 const mode = new URLSearchParams(location.search).get("shoot")
