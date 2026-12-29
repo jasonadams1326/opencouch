@@ -78,7 +78,7 @@ dl div { break-inside: avoid; display: grid; grid-template-columns: 118px 1fr; g
 dt { font-weight: 800; } dd { margin: 0; }
 .install { padding-bottom: 96px !important; } .install p { max-width: 44em; }
 .code { position: relative; background: var(--panel); color: #e6eaff; border-radius: 18px; margin: 22px 0; }
-.code pre { margin: 0; padding: 26px 28px; font: 400 .92rem/1.9 var(--mono); overflow-x: auto; } .code button { position: absolute; top: 16px; right: 16px; padding: 10px 18px; }
+.code pre { margin: 0; padding: 26px 28px; font: 400 .92rem/1.9 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; padding-right: 130px; } .code button { position: absolute; top: 16px; right: 16px; padding: 10px 18px; }
 footer { background: #070a11; color: #a9b6d6; padding: 26px 28px; text-align: center; font-size: .95rem; }
 
 /* Used only to record the video and stills */

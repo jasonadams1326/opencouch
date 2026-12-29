@@ -33,6 +33,17 @@ Hold L2, aim a stick, let go. Claude or Codex opens in a new pane or tab, in the
 
 You need macOS 14 or later, a PS5 controller, Xcode or its command line tools, and Claude Code or Codex.
 
+The easy way is to paste this into Claude Code or Codex:
+
+```text
+Install Open Couch on this Mac: https://github.com/jasonadams1326/opencouch
+Clone it and follow the Install section of the README. Skip anything I already have.
+Ask if I want voice before installing Wispr Flow and BlackHole.
+Then walk me through the permissions and settings I have to click myself.
+```
+
+Or do it by hand:
+
 **1. Get what it uses**
 
 ```sh
