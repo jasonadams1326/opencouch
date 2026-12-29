@@ -69,7 +69,16 @@ const names = { r2: "R2: hold to talk", l2: "L2: hold for a new agent", l1: "L1:
 
 function press(b) {
   if (down.has(b)) return
-  down.add(b); say((menu || wheel) && b === "cross" ? "✕: choose" : (menu || wheel) && b === "circle" ? "○: cancel" : names[b])
+  down.add(b)
+  // The page shows only the controller: light the button and say what it does. The video has the terminal too.
+  if (!shooting) {
+    if (names[b]) say(names[b])
+    if (b === "r1") auto = !auto
+    else if (b === "r2") listening = true
+    else if (b === "create") listening = !listening
+    return draw()
+  }
+  say((menu || wheel) && b === "cross" ? "✕: choose" : (menu || wheel) && b === "circle" ? "○: cancel" : names[b])
   if (listening && !(b === "create" || b === "r2")) return draw()
   if (wheel) { if (faces[b]) closeWheel(faces[b]); else if (dirs[b]) wheel.aim = dirs[b]; return draw() }
   if (menu) {
@@ -100,6 +109,7 @@ function press(b) {
 }
 function release(b) {
   if (!down.delete(b)) return
+  if (!shooting) { if (b === "r2") listening = false; return draw() }
   if (b === "r2" && listening) heard()
   if (b === "l2" && wheel) closeWheel(wheel.aim)
   if (b === "l1" && !l1Used && !menu && !wheel) zoom = !zoom && tabs[tab].panes.length > 1

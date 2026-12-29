@@ -63,7 +63,7 @@ button:active, .cta:active { transform: translateY(2px); }
 main > section { max-width: 1180px; margin: 0 auto; padding: 84px 28px 0; }
 main > .play { max-width: none; margin-top: 84px; padding: 72px 28px 64px; }
 .play h2 { text-align: center; margin-bottom: 34px; } .play .stage { max-width: 1120px; margin: auto; }
-.play .tv { max-width: 660px; } .play .screen { font-size: 11px; }
+.play .tv { max-width: 660px; } html:not(.shoot) .play .tv { display: none; } html:not(.shoot) .caption { margin: 0 0 14px; } /* only the video shows the terminal */ .play .screen { font-size: 11px; }
 .labels polyline { fill: none; stroke: #5d9bff; stroke-width: 2.5; stroke-linejoin: round; }
 .labels text { fill: #c3d0ee; font: 400 21px Figtree, sans-serif; } .labels .key { fill: #fff; font-weight: 800; font-size: 23px; }
 .labels .lit polyline { stroke: #fff; } .labels .lit text { fill: #fff; }
