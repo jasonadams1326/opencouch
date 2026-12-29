@@ -36,7 +36,7 @@ You need macOS 14 or later, a PS5 controller, Xcode or its command line tools, a
 **1. Get what it uses**
 
 ```sh
-brew install opus tmux
+brew install opus
 brew install --cask ghostty
 brew install --cask wispr-flow blackhole-2ch   # only for voice
 ```
