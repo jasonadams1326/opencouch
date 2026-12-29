@@ -1,6 +1,11 @@
 name: Publish the web page
-# Started by hand: gh workflow run pages.yml
-on: workflow_dispatch
+# Runs when a push to main changes the page. By hand: gh workflow run pages.yml
+on:
+  push:
+    branches: [main]
+    paths: [site/**, .github/workflows/pages.yml]
+  workflow_dispatch:
+concurrency: { group: pages }
 permissions: { contents: read, pages: write, id-token: write }
 jobs:
   publish:
