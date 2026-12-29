@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Couch: code with a PS5 controller</title>
+<meta name="description" content="Drive Claude Code and Codex from the couch with a PS5 controller. Hold R2, talk, let go.">
+<meta property="og:title" content="Open Couch">
+<meta property="og:description" content="Drive Claude Code and Codex from the couch with a PS5 controller.">
+<meta property="og:image" content="media/logo.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232e7dff'/><path d='M7 14a3 3 0 0 1 3 3v2h12v-2a3 3 0 0 1 6 0v7H4v-7a3 3 0 0 1 3-3z' fill='white'/><rect x='9' y='8' width='14' height='9' rx='4' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;800&family=Martian+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <nav><a class="name" href="#top" aria-label="Open Couch, top of page"></a><a href="#install">Install</a><a href="https://github.com/jasonadams1326/opencouch">GitHub</a></nav>
+  <div class="pitch" id="top">
+    <img src="media/logo.png" alt="Open Couch" width="1400" height="467">
+    <h1>Code from the couch.</h1>
+    <p>A Mac app for driving Claude Code and Codex with a PS5 controller. Hold R2, talk, let go. Couch optional.</p>
+    <a class="cta" href="#install">Install</a>
+  </div>
+  <video id="film" src="media/demo.mp4" poster="media/poster.png" width="1920" height="1080" controls autoplay muted loop playsinline aria-label="Open Couch demo: talking to an agent and starting a new one with the controller"></video>
+</header>
+
+<main>
+  <section class="feature">
+    <div><h2>Say it, don't type it</h2>
+      <p>Hold <kbd>R2</kbd> and talk into the controller's own microphone. Let go and the words land in your agent's prompt. Press <kbd>✕</kbd> to send, or turn on auto-send with <kbd>R1</kbd> and skip that too.</p>
+      <p>The light bar tells you where you are: red while it listens, green when auto-send is on, blue when it's off.</p></div>
+    <img src="media/voice.png" alt="The controller lit red while Open Couch listens" loading="lazy" width="1280" height="960">
+  </section>
+
+  <section class="feature flip">
+    <div><h2>Another agent, one thumb</h2>
+      <p>Hold <kbd>L2</kbd>, aim a stick, let go. Claude or Codex opens beside the one you're in, or in a new tab, already in the same folder.</p>
+      <p><kbd>△</kbd> lists your repos, most recently touched first, and starts an agent in any of them.</p></div>
+    <img src="media/agent.png" alt="The L2 wheel, choosing a new Claude or Codex pane or tab" loading="lazy" width="1280" height="960">
+  </section>
+
+  <section class="play">
+    <h2>Every button</h2>
+    <div class="stage" id="stage">
+      <div class="tv"><div class="screen" id="screen"></div></div>
+      <p class="caption" id="caption" aria-live="polite"></p>
+      <svg id="pad" viewBox="232 142 736 424" role="group" aria-label="PS5 controller. Press its buttons."></svg>
+    </div>
+    <dl id="map">
+      <div data-k="l2"><dt>L2</dt><dd>Hold for a new agent in this folder</dd></div>
+      <div data-k="l1"><dt>L1</dt><dd>Focus one pane. Hold with D-pad up or down for text size</dd></div>
+      <div data-k="dpad"><dt>D-pad</dt><dd>Arrow keys</dd></div>
+      <div data-k="lstick"><dt>Left stick</dt><dd>Next pane, tab or window. Press to resume a conversation</dd></div>
+      <div data-k="create"><dt>Create</dt><dd>Start talking, press again to stop</dd></div>
+      <div data-k="touchpad"><dt>Touchpad</dt><dd>Agent mode</dd></div>
+      <div data-k="options"><dt>Options</dt><dd>Main menu</dd></div>
+      <div data-k="ps"><dt>PS</dt><dd>Go to another app, and back</dd></div>
+      <div data-k="r2"><dt>R2</dt><dd>Hold to talk</dd></div>
+      <div data-k="r1"><dt>R1</dt><dd>Auto-send on or off</dd></div>
+      <div data-k="triangle"><dt>△ Triangle</dt><dd>New agent in any repo</dd></div>
+      <div data-k="circle"><dt>○ Circle</dt><dd>Stop, no</dd></div>
+      <div data-k="cross"><dt>✕ Cross</dt><dd>Send, yes</dd></div>
+      <div data-k="square"><dt>□ Square</dt><dd>Clear the prompt</dd></div>
+      <div data-k="rstick"><dt>Right stick</dt><dd>Scroll. Press to close a pane or tab</dd></div>
+    </dl>
+  </section>
+
+  <section class="install" id="install">
+    <h2>Install</h2>
+    <p>Homebrew is on its way. For now, build it on your Mac:</p>
+    <div class="code"><pre id="cmd">brew install opus tmux
+git clone https://github.com/jasonadams1326/opencouch
+opencouch/scripts/install.sh</pre><button id="copy">Copy</button></div>
+    <p>You need macOS 14 or later, a PS5 controller, <a href="https://ghostty.org">Ghostty</a>, and Claude Code or Codex. Voice also needs <a href="https://wisprflow.ai">Wispr Flow</a>, plus <a href="https://existential.audio/blackhole/">BlackHole</a> to use the controller's microphone.</p>
+    <p>No telemetry. No log files. Open Couch runs on your Mac and makes no network requests. Your voice goes to Wispr Flow.</p>
+    <p>The <a href="https://github.com/jasonadams1326/opencouch#install">README</a> has the setup steps.</p>
+  </section>
+</main>
+<footer>Made by <a href="https://github.com/jasonadams1326">Jason</a>. Not affiliated with Sony, Anthropic or OpenAI.</footer>
+<script src="demo.js"></script>
+</body>
+</html>
