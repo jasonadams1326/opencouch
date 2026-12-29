@@ -10,10 +10,17 @@ permissions: { contents: read, pages: write, id-token: write }
 jobs:
   publish:
     runs-on: ubuntu-latest
-    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
+      # GitHub sometimes lists the upload a moment late, and then the deploy fails. Try again after a wait.
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 20
+      - id: retry
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
